@@ -197,6 +197,7 @@ public class PhishingDetector_V2 {
             return false;
         }
 
+        // Writes the email to the file
         Files.writeString(
                 FLAGGED_SENDERS_FILE,
                 senderEmail + System.lineSeparator(),
