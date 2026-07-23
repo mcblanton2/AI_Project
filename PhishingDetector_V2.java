@@ -49,12 +49,14 @@ public class PhishingDetector_V2 {
             }
 
             System.out.println("Paste the email below.");
-            // have to add "END" to end because I can't seem to come up with a better and elegant solution in my knowledgebase. 
+
+            // have to add "END" to end of inputted email string. 
             System.out.println("Type END on a new line when finished:");
 
             String emailText = readMultilineEmail(scanner);
             AnalysisResult result = analyzeEmail(emailText, previouslyFlagged);
 
+            // Prints outputs results
             System.out.println("\n-----Analysis Results-----");
             System.out.println("Sender: " + senderEmail);
             System.out.println("Risk score: " + result.score() + "/100");
@@ -84,9 +86,9 @@ public class PhishingDetector_V2 {
         }
     }
 
-    /* this is where the magic happens, and by magic I mean it grades email content by red flags,
-    commonly found in a phishing email, gives them a score, and gives a cumulative score.
-    checks if sender was previously flagged and will penalize based on that. */
+    /* Grades email content by red flags, commonly found in a phishing email, 
+    gives them a score, gives a cumulative score, and checks if sender was 
+    previously flagged and will penalize based on that. */
     public static AnalysisResult analyzeEmail(String emailText, boolean previouslyFlagged) {
         int score = 0;
         List<String> reasons = new ArrayList<>();
@@ -153,7 +155,7 @@ public class PhishingDetector_V2 {
 
         return urls;
     }
-
+    // reads the email section, until it reads an "END"
     private static String readMultilineEmail(Scanner scanner) {
         StringBuilder emailBuilder = new StringBuilder();
 
@@ -173,10 +175,12 @@ public class PhishingDetector_V2 {
     private static Set<String> loadFlaggedSenders() throws IOException {
         Set<String> senders = new HashSet<>();
 
+        // checks if the file is created to store emails.
         if (!Files.exists(FLAGGED_SENDERS_FILE)) {
             return senders;
         }
 
+        // reads the "Flagged_Senders_File," and adds valid email address to the Senders collection.
         for (String line : Files.readAllLines(FLAGGED_SENDERS_FILE)) {
             String sender = line.trim().toLowerCase();
             if (!sender.isBlank()) {
@@ -187,10 +191,8 @@ public class PhishingDetector_V2 {
         return senders;
     }
 
-    private static boolean addFlaggedSender(
-            String senderEmail,
-            Set<String> flaggedSenders
-    ) throws IOException {
+    private static boolean addFlaggedSender(String senderEmail, Set<String> flaggedSenders) throws IOException {
+        // prevents duplicate, or blanks
         if (senderEmail.isBlank() || flaggedSenders.contains(senderEmail)) {
             return false;
         }
